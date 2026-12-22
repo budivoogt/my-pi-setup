@@ -10,35 +10,35 @@ import {
 test("Claude models are pinned to the approved exact IDs", () => {
   assert.deepEqual(ALLOWED_CLAUDE_MODELS, [
     "claude-haiku-4-5",
-    "claude-sonnet-5-5",
-    "claude-opus-5-5",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6",
     "claude-fable-5",
   ]);
   assert.equal(resolveClaudeModel(undefined), "claude-fable-5");
-  assert.equal(resolveClaudeModel("claude-sonnet-5-5"), "claude-sonnet-5-5");
+  assert.equal(resolveClaudeModel("claude-sonnet-5-6"), "claude-sonnet-5-6");
   assert.throws(() => resolveClaudeModel("sonnet"), /Unsupported Claude model/);
 });
 
-test("Sonnet 5.5 low uses native adaptive effort", () => {
-  assert.deepEqual(claudeReasoningOptions("claude-sonnet-5-5", "low"), {
+test("Sonnet 5.6 low uses native adaptive effort", () => {
+  assert.deepEqual(claudeReasoningOptions("claude-sonnet-5-6", "low"), {
     thinking: { type: "adaptive" },
     effort: "low",
   });
 });
 
-test("Sonnet 5.5 maps off to low effort because thinking cannot be disabled", () => {
-  assert.deepEqual(claudeReasoningOptions("claude-sonnet-5-5", "off"), {
+test("Sonnet 5.6 maps off to low effort because thinking cannot be disabled", () => {
+  assert.deepEqual(claudeReasoningOptions("claude-sonnet-5-6", "off"), {
     thinking: { type: "adaptive" },
     effort: "low",
   });
 });
 
-test("Opus 5.5 maps off to low effort because thinking cannot be disabled", () => {
-  assert.deepEqual(claudeReasoningOptions("claude-opus-5-5", "off"), {
+test("Opus 5.6 maps off to low effort because thinking cannot be disabled", () => {
+  assert.deepEqual(claudeReasoningOptions("claude-opus-5-6", "off"), {
     thinking: { type: "adaptive" },
     effort: "low",
   });
-  assert.deepEqual(claudeReasoningOptions("claude-opus-5-5", "medium"), {
+  assert.deepEqual(claudeReasoningOptions("claude-opus-5-6", "medium"), {
     thinking: { type: "adaptive" },
     effort: "medium",
   });
